@@ -1,0 +1,78 @@
+{
+  "theme": "light",
+  "design_direction": "Awwwards-Tier Editorial Streetwear",
+  "typography": {
+    "heading_font": "Instrument Serif",
+    "subheading_font": "Bricolage Grotesque",
+    "body_font": "Inter",
+    "notes": "Instrument Serif for massive, elegant display text. Bricolage Grotesque for utilitarian streetwear UI details (buttons, subheads, overlines, admin panel). Inter strictly for readable body copy. Never use Inter for headings."
+  },
+  "colors": {
+    "background": "#EFE5D0",
+    "surface": "#F5EFE6",
+    "primary": "#C63A2E",
+    "text_main": "#1A1918",
+    "text_muted": "#5C564D",
+    "border": "#D8CDB8",
+    "notes": "Orbit around warm red and cream/beige. High contrast text using Deep Charcoal (1A1918). Do not use pure black or generic SaaS blue."
+  },
+  "layouts": {
+    "hero": "Kinetic full-screen hero. Oversized Instrument Serif text 'WHITE OWLZ' with line-by-line masked reveal. Include a subtle parallax moment (framer-motion).",
+    "manifesto": "Numbered chapters. Massive typography for numbers (e.g., '01', '02'). Asymmetrical text placement. Generous whitespace.",
+    "product_grid": "Split Men/Women grid. Asymmetric 'Bento' style or editorial masonry. Clipped frames for images with 'spotlight' hover effects.",
+    "admin_panel": "Strict grid hierarchy. High density. Monochromatic cream with warm red accents for primary actions. Use Shadcn UI for all forms, tables, and dialogs. Cardless, sharp utilitarian vibe.",
+    "spacing": "Generous Spacing Philosophy. Use p-8, p-12, p-24. Let the paid assets breathe."
+  },
+  "motion": {
+    "global": "Lenis for smooth momentum scrolling. This is MANDATORY for the premium feel.",
+    "hero_reveal": "Framer motion: initial={y: '100%'} animate={y: 0} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} masked with overflow-hidden container.",
+    "scroll_reveals": "Fade up and slight un-scale (scale: 0.95 -> 1) for sections as they enter viewport.",
+    "marquee": "Very slow, smooth drift editorial ribbon. Pale background, dark text, huge gaps between items. react-fast-marquee."
+  },
+  "components": {
+    "header": "Crystal Glassmorphism over the kinetic hero. backdrop-blur-xl bg-[#EFE5D0]/60. 1px bottom border border-[#1A1918]/10.",
+    "buttons": "Pill-shaped or sharp rectangular. Primary action uses Warm Red (#C63A2E) with white text. Hover state slightly lifts and deepens color.",
+    "products": "Image wrapped in overflow-hidden. On hover, image scales up slightly (scale-105) with a long duration."
+  },
+  "image_urls": {
+    "logo": "https://customer-assets-gfyr7b9c.emergentagent.net/job_c2efab56-02ee-453a-83f9-fdd8a58babe9/artifacts/2q40jpp5_WhatsApp%20Image%202026-08-15%20at%201.08.20%20PM.jpeg",
+    "men_tshirts": [
+      "https://images.unsplash.com/photo-1561653476-e4d0d852f86b?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800",
+      "https://images.unsplash.com/photo-1622519407650-3df9883f76a5?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800",
+      "https://images.unsplash.com/photo-1635650804060-bb009bcb2ea5?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800"
+    ],
+    "women_hoodies": [
+      "https://images.unsplash.com/photo-1582127975623-baf1e7eed613?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800",
+      "https://images.unsplash.com/photo-1526476148966-98bd039463ea?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800",
+      "https://images.unsplash.com/photo-1508216310976-c518daae0cdc?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800"
+    ],
+    "wallets": [
+      "https://images.unsplash.com/photo-1606503825008-909a67e63c3d?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800",
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=800"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use .jsx / .js files exclusively. NO TypeScript files (.ts/.tsx).",
+    "Set up two main sections: Storefront (public) and Admin Panel (authenticated).",
+    "Install and setup 'lenis' for smooth momentum scrolling. This is non-negotiable for the requested awwwards-tier feel.",
+    "Install 'framer-motion' for scroll-reveals, hero masking animations, and hover states.",
+    "Install 'lucide-react' for all icons.",
+    "Use Shadcn UI components for the Admin Panel and complex interactive elements (Dropdowns, Forms), but strip default styles to match the brand colors.",
+    "For the Storefront, heavily use custom HTML/Tailwind to break rigid grid structures (Asymmetric layouts, large typography).",
+    "Build the Kinetic Hero: Full screen, masked line-by-line reveal of 'WHITE OWLZ', using the logo asset provided.",
+    "Include a slow editorial marquee section using 'react-fast-marquee'.",
+    "All functional requirements must be implemented: Cart, Checkout (Stripe/COD), Auth, Product CRUD in Admin, etc."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not use generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur). Do NOT use complete transparent backgrounds behind text.",
+    "Do NOT apply universal transitions (e.g. transition: all). Add transitions for specific interactive elements.",
+    "Do NOT center align the app container (.App { text-align: center; } is FORBIDDEN).",
+    "Never use placeholder AI emojis.",
+    "Every interaction needs micro-animations. Static = dead.",
+    "Use sonner for toasts.",
+    "Prioritize existing Shadcn UI components in src/components/ui.",
+    "Include 'data-testid' on all interactive and key informational elements for automated testing."
+  ]
+}
