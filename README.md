@@ -38,6 +38,8 @@ is required when both are hosted on the same Vercel project.
 ```text
 MONGO_URL=mongodb+srv://...
 DB_NAME=whiteowlz_db
+MONGO_MAX_POOL_SIZE=10
+MONGO_SERVER_SELECTION_TIMEOUT_MS=10000
 JWT_SECRET=<long-random-secret>
 EMERGENT_EMAIL_KEY=<email-provider-key>
 EMAIL_FROM_NAME=White Owlz

@@ -37,9 +37,59 @@ UPLOAD_DIR = Path(
 )
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-mongo_url = os.environ["MONGO_URL"]
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ["DB_NAME"]]
+def _mongo_int_env(name: str, default: int, minimum: int, maximum: int) -> int:
+    raw = os.environ.get(name, str(default))
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise RuntimeError(f"{name} must be an integer") from exc
+    if not minimum <= value <= maximum:
+        raise RuntimeError(f"{name} must be between {minimum} and {maximum}")
+    return value
+
+
+def _validate_mongo_url(value: str) -> str:
+    value = value.strip()
+    parsed = urlparse(value)
+    if parsed.scheme not in ("mongodb", "mongodb+srv") or not parsed.hostname:
+        raise RuntimeError("MONGO_URL must be a mongodb:// or mongodb+srv:// URI")
+
+    allow_local = os.environ.get("MONGO_ALLOW_LOCAL", "").lower() in ("1", "true", "yes")
+    host = parsed.hostname.lower()
+    if allow_local:
+        return value
+    if host == "localhost" or host.endswith(".localhost") or host.endswith(".local"):
+        raise RuntimeError("MONGO_URL must point to a hosted MongoDB service")
+    try:
+        address = ipaddress.ip_address(host)
+        if address.is_private or address.is_loopback or address.is_link_local:
+            raise RuntimeError("MONGO_URL must point to a hosted MongoDB service")
+    except ValueError:
+        pass
+    return value
+
+
+mongo_url = _validate_mongo_url(os.environ["MONGO_URL"])
+mongo_db_name = os.environ["DB_NAME"].strip()
+if not mongo_db_name:
+    raise RuntimeError("DB_NAME must not be empty")
+
+mongo_max_pool_size = _mongo_int_env("MONGO_MAX_POOL_SIZE", 10, 1, 100)
+mongo_server_selection_timeout_ms = _mongo_int_env(
+    "MONGO_SERVER_SELECTION_TIMEOUT_MS", 10000, 1000, 60000
+)
+client = AsyncIOMotorClient(
+    mongo_url,
+    appname="whiteowlz-api",
+    maxPoolSize=mongo_max_pool_size,
+    minPoolSize=0,
+    serverSelectionTimeoutMS=mongo_server_selection_timeout_ms,
+    connectTimeoutMS=10000,
+    socketTimeoutMS=20000,
+    retryWrites=True,
+    retryReads=True,
+)
+db = client[mongo_db_name]
 
 app = FastAPI(title="White Owlz API")
 api = APIRouter(prefix="/api")
@@ -2134,6 +2184,11 @@ async def seed_admin_and_products():
 
 @app.on_event("startup")
 async def on_startup():
+    try:
+        await db.command("ping")
+    except Exception as exc:
+        logger.exception("MongoDB startup ping failed")
+        raise RuntimeError("MongoDB connection failed") from exc
     await seed_admin_and_products()
 
 
