@@ -32,8 +32,10 @@ from pymongo import ReturnDocument
 from pydantic import BaseModel, Field, EmailStr
 
 # --- Setup ---
-UPLOAD_DIR = ROOT_DIR / "uploads"
-UPLOAD_DIR.mkdir(exist_ok=True)
+UPLOAD_DIR = Path(
+    os.environ.get("UPLOAD_DIR", "/tmp/uploads" if os.environ.get("VERCEL") else str(ROOT_DIR / "uploads"))
+)
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 mongo_url = os.environ["MONGO_URL"]
 client = AsyncIOMotorClient(mongo_url)
