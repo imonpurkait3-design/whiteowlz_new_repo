@@ -1,11 +1,11 @@
 import axios from "axios";
 
-const configuredBackendUrl = process.env.REACT_APP_BACKEND_URL;
+const configuredBackendUrl = import.meta.env.VITE_BACKEND_URL;
 const developmentBackendUrl = "http://127.0.0.1:8000";
 
 export const BACKEND_URL = (
   configuredBackendUrl ||
-  (process.env.NODE_ENV === "development" ? developmentBackendUrl : "")
+  (import.meta.env.DEV ? developmentBackendUrl : "")
 ).replace(/\/$/, "");
 export const API_BASE = `${BACKEND_URL}/api`;
 

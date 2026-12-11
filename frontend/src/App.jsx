@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import "@/App.css";
@@ -10,28 +10,36 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 
-import Home from "@/pages/Home";
-import Shop from "@/pages/Shop";
-import ProductDetail from "@/pages/ProductDetail";
-import Checkout from "@/pages/Checkout";
-import OrderSuccess from "@/pages/OrderSuccess";
-import Login from "@/pages/Login";
-import Signup from "@/pages/Signup";
-import Account from "@/pages/Account";
-import Wishlist from "@/pages/Wishlist";
-import About from "@/pages/About";
-import Uniqueness from "@/pages/Uniqueness";
-import Testimonials from "@/pages/Testimonials";
-import AuthCallback from "@/pages/AuthCallback";
-import ForgotPassword from "@/pages/ForgotPassword";
-import NotFound from "@/pages/NotFound";
+const Home = React.lazy(() => import("@/pages/Home"));
+const Shop = React.lazy(() => import("@/pages/Shop"));
+const ProductDetail = React.lazy(() => import("@/pages/ProductDetail"));
+const Checkout = React.lazy(() => import("@/pages/Checkout"));
+const OrderSuccess = React.lazy(() => import("@/pages/OrderSuccess"));
+const Login = React.lazy(() => import("@/pages/Login"));
+const Signup = React.lazy(() => import("@/pages/Signup"));
+const Account = React.lazy(() => import("@/pages/Account"));
+const Wishlist = React.lazy(() => import("@/pages/Wishlist"));
+const About = React.lazy(() => import("@/pages/About"));
+const Uniqueness = React.lazy(() => import("@/pages/Uniqueness"));
+const Testimonials = React.lazy(() => import("@/pages/Testimonials"));
+const AuthCallback = React.lazy(() => import("@/pages/AuthCallback"));
+const ForgotPassword = React.lazy(() => import("@/pages/ForgotPassword"));
+const NotFound = React.lazy(() => import("@/pages/NotFound"));
 
-import AdminLogin from "@/pages/admin/AdminLogin";
-import AdminLayout from "@/components/AdminLayout";
-import AdminDashboard from "@/pages/admin/AdminDashboard";
-import AdminProducts from "@/pages/admin/AdminProducts";
-import AdminOrders from "@/pages/admin/AdminOrders";
-import AdminCoupons from "@/pages/admin/AdminCoupons";
+const AdminLogin = React.lazy(() => import("@/pages/admin/AdminLogin"));
+const AdminLayout = React.lazy(() => import("@/components/AdminLayout"));
+const AdminDashboard = React.lazy(() => import("@/pages/admin/AdminDashboard"));
+const AdminProducts = React.lazy(() => import("@/pages/admin/AdminProducts"));
+const AdminOrders = React.lazy(() => import("@/pages/admin/AdminOrders"));
+const AdminCoupons = React.lazy(() => import("@/pages/admin/AdminCoupons"));
+
+const RouteLoading = () => (
+  <div className="min-h-[40vh] flex items-center justify-center bg-[#efe5d0]">
+    <div className="font-mono-owlz text-[0.68rem] uppercase tracking-[0.3em] text-[#5c564d]">
+      Loading…
+    </div>
+  </div>
+);
 
 const AppShell = ({ children }) => {
   const loc = useLocation();
@@ -80,7 +88,8 @@ function App() {
         <CartProvider>
           <SmoothScroll>
             <AppShell>
-              <Routes>
+              <Suspense fallback={<RouteLoading />}>
+                <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/shop/:section" element={<Shop />} />
                 <Route path="/product/:id" element={<ProductDetail />} />
@@ -103,7 +112,8 @@ function App() {
                   <Route path="orders" element={<AdminOrders />} />
                   <Route path="coupons" element={<AdminCoupons />} />
                 </Route>
-              </Routes>
+                </Routes>
+              </Suspense>
             </AppShell>
           </SmoothScroll>
         </CartProvider>
