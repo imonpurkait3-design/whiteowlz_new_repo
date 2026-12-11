@@ -83,8 +83,7 @@ let webpackConfig = {
   },
 };
 
-const configureDevServer = webpackConfig.devServer;
 webpackConfig.devServer = (devServerConfig) =>
-  makeDevServerV5Compatible(configureDevServer(devServerConfig));
+  makeDevServerV5Compatible(devServerConfig);
 
 module.exports = webpackConfig;
